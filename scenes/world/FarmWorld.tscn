@@ -1,0 +1,52 @@
+[gd_scene load_steps=5 format=3 uid="uid://bqv5nrxs2wlgd"]
+
+[ext_resource type="Script" path="res://scripts/world/FarmWorld.gd" id="1_farmworld"]
+
+[sub_resource type="TileSet" id="TileSet_terrain"]
+tile_size = Vector2i(16, 16)
+
+[sub_resource type="TileSet" id="TileSet_crops"]
+tile_size = Vector2i(16, 16)
+
+[sub_resource type="NavigationPolygon" id="NavPoly_farm"]
+vertices = PackedVector2Array(0, 0, 0, 640, 640, 640, 640, 0)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(0, 0, 0, 640, 640, 640, 640, 0)])
+
+[node name="FarmWorld" type="Node2D"]
+editor_description = "Root of the main gameplay scene. Holds tilemaps, navigation and container nodes for dynamic content. Logic lives in FarmWorld.gd (structure only, no gameplay yet)."
+script = ExtResource("1_farmworld")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+editor_description = "World camera. Starts centered on the initial 40x40-tile farm (640x640 px). Limits clamp the view to unlocked land; smoothing keeps movement cozy. CameraController.gd (follow/zoom/shake) comes in a later task."
+position = Vector2(320, 320)
+zoom = Vector2(4, 4)
+limit_left = 0
+limit_top = 0
+limit_right = 640
+limit_bottom = 640
+position_smoothing_enabled = true
+
+[node name="TerrainTileMap" type="TileMapLayer" parent="."]
+editor_description = "Ground layer: grass, dirt, paths, decoration tiles. Purely visual - no gameplay logic. TileSet uses 16x16 tiles per ArtStyle.md; texture atlases will be added when terrain art is imported."
+tile_set = SubResource("TileSet_terrain")
+
+[node name="CropTileMap" type="TileMapLayer" parent="."]
+editor_description = "Crop layer: crop placement and growth-stage visuals. Draws above TerrainTileMap (tree order). Gameplay will be handled by CropManager in Phase 3; this layer only displays tiles."
+tile_set = SubResource("TileSet_crops")
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="."]
+editor_description = "Walkable area for Oddling pathfinding. The polygon covers the initial 640x640 px farm and matches the camera limits. Re-bake when land is unlocked or buildings are placed."
+navigation_polygon = SubResource("NavPoly_farm")
+
+[node name="Buildings" type="Node2D" parent="."]
+editor_description = "Container for placed buildings (Barn, Market, Rest Huts). Buildings are instanced here dynamically; keep this node empty in the saved scene."
+
+[node name="Oddlings" type="Node2D" parent="."]
+editor_description = "Container for all active Oddlings. Oddlings are spawned here at runtime; keep this node empty in the saved scene."
+
+[node name="Effects" type="Node2D" parent="."]
+editor_description = "Container for particles, sparkles, floating text and weather effects. Pooled effects will live here; keep this node empty in the saved scene."
+
+[node name="UI" type="CanvasLayer" parent="."]
+editor_description = "Screen-space UI layer (HUD, menus, notifications). Displays data only - never owns gameplay values. UI scenes will be added in Phase 11."
