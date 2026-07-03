@@ -62,13 +62,25 @@ Status
 
 ✅ FarmWorld scene structure
 
+✅ FarmWorld configured (camera, tilemaps, navigation) and set as main scene
+
+✅ Oddling scene (reusable CharacterBody2D with structure only)
+
+✅ Crop scene (reusable Node2D with structure only)
+
+✅ Player-controlled movement prototype (MovementComponent + PlayerInputComponent)
+
+✅ Directional idle/walk animations with horizontal flip (AnimationComponent)
+
+✅ Camera follow with smoothing and pixel snap (CameraController)
+
+✅ InputMap actions (move_left / move_right / move_up / move_down, WASD + arrows)
+
 ---
 
 # Current Task
 
-Verify FarmWorld scene in the Godot editor.
-
-Set FarmWorld.tscn as the main scene.
+Playtest the first playable prototype: walk the Oddling around the farm.
 
 ---
 
@@ -166,19 +178,67 @@ Phase 1 started. FarmWorld intentionally omits WorldEnvironment, WaterTileMap, O
 
 ---
 
+## Session 004
+
+Date
+
+2026-07-03
+
+Completed
+
+- Restored the Oddlings container node in FarmWorld and moved the Oddling instance into it (parent for all spawned Oddlings; managers iterate it instead of searching the tree)
+- Created reusable Crop scene (Node2D, AnimatedSprite2D, HarvestArea + CollisionShape2D, GrowthTimer) with editor_description on every node
+- Created Crop.gd (class_name Crop, cached @onready references, no gameplay logic)
+
+Time
+
+-
+
+Notes
+
+Structure only - growth, watering, harvesting and economy intentionally not implemented. Crop balancing will come from a CropData Resource in Phase 3.
+
+---
+
+## Session 005
+
+Date
+
+2026-07-03
+
+Completed
+
+- First playable prototype: player-controlled Oddling movement
+- MovementComponent (move_and_slide, exported speed/acceleration/friction, controller-agnostic direction)
+- PlayerInputComponent (prototype keyboard control; will be replaced by Utility AI feeding the same MovementComponent)
+- AnimationComponent (directional idle/walk from the 6 SpriteFrames animations, horizontal flip for left)
+- CameraController (follows the Oddling, physics-synced, smoothing; set_limits() prepared for land expansion)
+- InputMap actions move_left/right/up/down (WASD + arrow keys)
+- Pixel snap enabled (2d/snap/snap_2d_transforms_to_pixel)
+
+Time
+
+-
+
+Notes
+
+No AI, tasks, crop interaction, harmony, economy or save logic. NavigationAgent2D remains configured but unused until Phase 4.
+
+---
+
 # Statistics
 
 Development Sessions
 
-3
+5
 
 Features Completed
 
-15
+21
 
 Systems Completed
 
-1
+2
 
 Known Bugs
 

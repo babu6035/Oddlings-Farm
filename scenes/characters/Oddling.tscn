@@ -1,0 +1,339 @@
+[gd_scene format=3 uid="uid://c2b7yq4x0kfhm"]
+
+[ext_resource type="Script" uid="uid://dav1ttddydw8e" path="res://scripts/characters/Oddling.gd" id="1_oddling"]
+[ext_resource type="Texture2D" uid="uid://cnbikljo5ejcd" path="res://assets/sprites/characters/Idle.png" id="2_idle"]
+[ext_resource type="Texture2D" uid="uid://dy3y2eu8jb3bq" path="res://assets/sprites/characters/Walk.png" id="3_walk"]
+[ext_resource type="Script" uid="uid://ur2njvk8gdqb" path="res://scripts/components/MovementComponent.gd" id="4_move"]
+[ext_resource type="Script" uid="uid://bjdyh5ufqwm77" path="res://scripts/components/PlayerInputComponent.gd" id="5_input"]
+[ext_resource type="Script" uid="uid://deguusbp2xu10" path="res://scripts/components/AnimationComponent.gd" id="6_anim"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_idle0"]
+atlas = ExtResource("2_idle")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_idle1"]
+atlas = ExtResource("2_idle")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_idle2"]
+atlas = ExtResource("2_idle")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_idle3"]
+atlas = ExtResource("2_idle")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vdxws"]
+atlas = ExtResource("2_idle")
+region = Rect2(0, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8v6ht"]
+atlas = ExtResource("2_idle")
+region = Rect2(32, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2mp76"]
+atlas = ExtResource("2_idle")
+region = Rect2(64, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j6yht"]
+atlas = ExtResource("2_idle")
+region = Rect2(96, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vro0y"]
+atlas = ExtResource("2_idle")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uhmpj"]
+atlas = ExtResource("2_idle")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6nubm"]
+atlas = ExtResource("2_idle")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f6sm8"]
+atlas = ExtResource("2_idle")
+region = Rect2(96, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0w533"]
+atlas = ExtResource("3_walk")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b74m8"]
+atlas = ExtResource("3_walk")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d4ncv"]
+atlas = ExtResource("3_walk")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bfpsl"]
+atlas = ExtResource("3_walk")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_11csm"]
+atlas = ExtResource("3_walk")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qx2qr"]
+atlas = ExtResource("3_walk")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_walk0"]
+atlas = ExtResource("3_walk")
+region = Rect2(0, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_walk1"]
+atlas = ExtResource("3_walk")
+region = Rect2(32, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_walk2"]
+atlas = ExtResource("3_walk")
+region = Rect2(64, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_walk3"]
+atlas = ExtResource("3_walk")
+region = Rect2(96, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_walk4"]
+atlas = ExtResource("3_walk")
+region = Rect2(128, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_walk5"]
+atlas = ExtResource("3_walk")
+region = Rect2(160, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kr76x"]
+atlas = ExtResource("3_walk")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x5yxi"]
+atlas = ExtResource("3_walk")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7dm34"]
+atlas = ExtResource("3_walk")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yik6m"]
+atlas = ExtResource("3_walk")
+region = Rect2(96, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w6cr1"]
+atlas = ExtResource("3_walk")
+region = Rect2(128, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ejrov"]
+atlas = ExtResource("3_walk")
+region = Rect2(160, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_oddling"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_idle0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_idle1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_idle2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_idle3")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vdxws")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8v6ht")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2mp76")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j6yht")
+}],
+"loop": 1,
+"name": &"idle_right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vro0y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uhmpj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6nubm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f6sm8")
+}],
+"loop": 1,
+"name": &"idle_up",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0w533")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b74m8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d4ncv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bfpsl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_11csm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qx2qr")
+}],
+"loop": 1,
+"name": &"walk_down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_walk0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_walk1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_walk2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_walk3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_walk4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_walk5")
+}],
+"loop": 1,
+"name": &"walk_right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kr76x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x5yxi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7dm34")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yik6m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w6cr1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ejrov")
+}],
+"loop": 1,
+"name": &"walk_up",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_body"]
+radius = 5.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_interaction"]
+radius = 14.0
+
+[node name="Oddling" type="CharacterBody2D" unique_id=1360218834]
+editor_description = "Reusable Oddling character. Origin sits at the feet so y-sorting works against crops and buildings. Behaviour (movement, AI, tasks) is added in later phases - this scene is structure only."
+motion_mode = 1
+script = ExtResource("1_oddling")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1411639465]
+editor_description = "Visual body (32x32 frames). Offset upward so the feet line up with the scene origin. Plays idle by default; walk exists for the movement phase."
+position = Vector2(0, -16)
+sprite_frames = SubResource("SpriteFrames_oddling")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2039581521]
+editor_description = "Small physics footprint at the feet, so Oddlings only block each other at ground level, not by sprite size."
+position = Vector2(0, -5)
+shape = SubResource("CircleShape2D_body")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1846470625]
+editor_description = "Pathfinding agent for the NavigationRegion2D in FarmWorld. Radius matches the physics footprint. Movement code plugs in during Phase 4."
+path_desired_distance = 4.0
+target_desired_distance = 4.0
+radius = 5.0
+
+[node name="InteractionArea" type="Area2D" parent="." unique_id=1978676845]
+editor_description = "Detection zone for nearby Oddlings, crops and objects. Used later for talking, helping and task interactions. No logic yet."
+position = Vector2(0, -8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=214917085]
+shape = SubResource("CircleShape2D_interaction")
+
+[node name="NameLabel" type="Label" parent="." unique_id=822445076]
+editor_description = "Floating name above the head. Text is set from the exported oddling_name in Oddling.gd."
+offset_left = -32.0
+offset_top = -46.0
+offset_right = 32.0
+offset_bottom = -36.0
+theme_override_font_sizes/font_size = 8
+text = "Oddling"
+horizontal_alignment = 1
+
+[node name="SpeechBubble" type="Control" parent="." unique_id=995701932]
+editor_description = "Placeholder dialogue bubble (hidden by default). Will be replaced by the reusable SpeechBubble scene with SpeechBubble.gd when the speech system is built."
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = -24.0
+offset_top = -66.0
+offset_right = 24.0
+offset_bottom = -50.0
+
+[node name="Panel" type="Panel" parent="SpeechBubble" unique_id=1013910925]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="SpeechBubble" unique_id=1813027851]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 8
+text = "..."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PlayerInputComponent" type="Node" parent="." unique_id=26233625 node_paths=PackedStringArray("movement_component")]
+editor_description = "Prototype keyboard control (move_* actions). Removed or disabled when Utility AI takes over in Phase 4 - the AI feeds the same MovementComponent. Sibling order matters: input runs before MovementComponent each physics frame."
+script = ExtResource("5_input")
+movement_component = NodePath("../MovementComponent")
+
+[node name="MovementComponent" type="Node" parent="." unique_id=347430293]
+editor_description = "Physics movement via move_and_slide(). A controller writes `direction`; exported speed/acceleration/friction are tuning values until personality Resources arrive."
+script = ExtResource("4_move")
+
+[node name="AnimationComponent" type="Node" parent="." unique_id=1468770944 node_paths=PackedStringArray("animated_sprite", "movement_component")]
+editor_description = "Visual only: picks directional idle/walk animations from movement state and flips horizontally for left-facing. Runs after MovementComponent (sibling order)."
+script = ExtResource("6_anim")
+animated_sprite = NodePath("../AnimatedSprite2D")
+movement_component = NodePath("../MovementComponent")

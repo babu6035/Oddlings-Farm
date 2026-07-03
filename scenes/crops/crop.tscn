@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://ck6yvx3fewj7i"]
+
+[ext_resource type="Script" uid="uid://v2rcehvqhrrw" path="res://scripts/crops/Crop.gd" id="1_crop"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_crop"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_harvest"]
+radius = 8.0
+
+[node name="Crop" type="Node2D" unique_id=1004984846]
+editor_description = "Reusable crop. Origin sits at the base of the plant so y-sorting works against Oddlings and buildings. Growth/watering/harvest logic arrives in Phase 3; balancing values will come from a CropData Resource."
+script = ExtResource("1_crop")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=481530222]
+editor_description = "Visual for the crop (16x16 tiles per ArtStyle.md). Offset upward so the base lines up with the scene origin. Growth-stage animations (seed, sprout, young, growing, ready, harvested) will be authored in the empty SpriteFrames when crop art is imported."
+position = Vector2(0, -8)
+sprite_frames = SubResource("SpriteFrames_crop")
+
+[node name="HarvestArea" type="Area2D" parent="." unique_id=815839313]
+editor_description = "Detection zone so Oddlings can find and interact with this crop (watering, harvesting). No logic yet."
+position = Vector2(0, -8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HarvestArea" unique_id=1267369735]
+shape = SubResource("CircleShape2D_harvest")
+
+[node name="GrowthTimer" type="Timer" parent="." unique_id=1284630455]
+editor_description = "Drives growth-stage advancement in Phase 3 (timer-based per the performance rules, no _process). Wait time will be set from CropData; one_shot because each stage advances once, then restarts."
+one_shot = true

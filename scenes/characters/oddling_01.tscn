@@ -1,0 +1,95 @@
+[gd_scene format=3 uid="uid://diedkra248o7y"]
+
+[ext_resource type="Texture2D" uid="uid://cnbikljo5ejcd" path="res://assets/sprites/characters/Idle.png" id="1_dt0ej"]
+[ext_resource type="Texture2D" uid="uid://dy3y2eu8jb3bq" path="res://assets/sprites/characters/Walk.png" id="2_278u8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d032j"]
+atlas = ExtResource("1_dt0ej")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hqrn0"]
+atlas = ExtResource("1_dt0ej")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7an5n"]
+atlas = ExtResource("1_dt0ej")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hcyul"]
+atlas = ExtResource("1_dt0ej")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wfdp6"]
+atlas = ExtResource("2_278u8")
+region = Rect2(0, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8je4p"]
+atlas = ExtResource("2_278u8")
+region = Rect2(32, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cb4x7"]
+atlas = ExtResource("2_278u8")
+region = Rect2(64, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dal7k"]
+atlas = ExtResource("2_278u8")
+region = Rect2(96, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_74a1t"]
+atlas = ExtResource("2_278u8")
+region = Rect2(128, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a4325"]
+atlas = ExtResource("2_278u8")
+region = Rect2(160, 64, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_idt7y"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d032j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hqrn0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7an5n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hcyul")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wfdp6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8je4p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cb4x7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dal7k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_74a1t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a4325")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[node name="oddlings" type="Node2D" unique_id=1542923542]
+
+[node name="oddling_01" type="AnimatedSprite2D" parent="." unique_id=1142741816]
+sprite_frames = SubResource("SpriteFrames_idt7y")
+animation = &"walk"
+frame = 5
+frame_progress = 0.10949372
